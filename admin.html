@@ -1,0 +1,55 @@
+<link rel="stylesheet" href="/static/style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<div class="container">
+
+    <h2 style="text-align:center;">🚗 AmenRide</h2>
+    <h4 style="text-align:center;">Admin Dashboard</h4>
+
+    <hr>
+
+    <h3>Users</h3>
+
+    {% if users %}
+        {% for u in users %}
+        <div class="user">
+            <span>
+                {{ u.username }} ({{ u.role }})
+            </span>
+
+            <form action="{{ url_for('delete_user', username=u.username) }}" method="POST" style="margin-left:auto;">
+                <button type="submit"
+                        onclick="return confirm('Delete {{ u.username }}?');"
+                        style="background:#ff3b30; color:white;">
+                    Delete
+                </button>
+            </form>
+        </div>
+        {% endfor %}
+    {% else %}
+        <p>No users found</p>
+    {% endif %}
+
+    <hr>
+
+    <h3>System Controls</h3>
+
+    <div class="card" style="flex-direction: column;">
+
+        <form action="{{ url_for('clear_messages') }}" method="POST">
+            <button type="submit" style="background:#ff9500; color:black;">
+                🧹 Clear Messages
+            </button>
+        </form>
+
+        <form action="{{ url_for('clear_all') }}" method="POST">
+            <button type="submit"
+                    onclick="return confirm('This will delete EVERYTHING. Continue?');"
+                    style="background:#ff3b30; color:white;">
+                🔥 Clear All Data
+            </button>
+        </form>
+
+    </div>
+
+</div>

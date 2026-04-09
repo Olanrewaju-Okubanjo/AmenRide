@@ -1,0 +1,59 @@
+<meta name="theme-color" content="#0b0b0f">
+<link rel="manifest" href="/static/manifest.json">
+<link rel="stylesheet" href="/static/style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<div class="container">
+
+    <h2 style="text-align:center;">🚗 AmenRide</h2>
+    <h4 style="text-align:center;">Create Account</h4>
+
+    <div class="card" style="flex-direction: column;">
+
+        <form method="post">
+
+            <input name="username" placeholder="Enter Username" required>
+
+            <input type="password" name="password" placeholder="Enter Password" required>
+
+            <select name="role" id="role" onchange="toggleHouse()">
+                <option value="student">Student</option>
+                <option value="driver">Driver</option>
+            </select>
+
+            <!-- House field -->
+            <div id="houseContainer">
+                <select name="house" id="house">
+                    <option value="House 1">House 1</option>
+                    <option value="House 2">House 2</option>
+                </select>
+            </div>
+
+            <button type="submit">Sign Up</button>
+
+        </form>
+
+        <p style="text-align:center; margin-top:10px;">
+            Already have an account?
+        </p>
+
+        <a href="/login">Login</a>
+
+    </div>
+
+    <p style="text-align:center; opacity:0.6; margin-top:10px;">
+        CEO – Okubanjo Olanrewaju
+    </p>
+
+</div>
+
+<script>
+function toggleHouse() {
+    let role = document.getElementById("role").value;
+    document.getElementById("houseContainer").style.display =
+        role === "student" ? "block" : "none";
+}
+
+/* Run once on load */
+toggleHouse();
+</script>

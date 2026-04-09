@@ -1,0 +1,150 @@
+/* -------- GLOBAL RESET -------- */
+* {
+    box-sizing: border-box;
+}
+
+/* -------- BODY -------- */
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "San Francisco", Arial;
+    background: #0b0b0f;
+    color: #fff;
+}
+
+/* -------- APP CONTAINER -------- */
+.container {
+    width: 100%;
+    max-width: 420px;
+    margin: auto;
+    min-height: 100vh;
+    padding: 15px;
+    background: #0b0b0f;
+}
+
+/* -------- HEADINGS -------- */
+h2, h3, h4 {
+    margin: 10px 0;
+    font-weight: 600;
+}
+
+/* -------- CARD STYLE -------- */
+.user, .card {
+    background: #16161d;
+    padding: 14px;
+    border-radius: 16px;
+    margin-bottom: 10px;
+    display: flex;
+    flex-wrap: wrap; /* ✅ allows wrapping on small screens */
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    font-size: 14px;
+}
+
+/* -------- DOTS -------- */
+.dot {
+    height: 12px;
+    width: 12px;
+    border-radius: 50%;
+}
+
+/* COLORS */
+.green { background: #00ff88; }
+.yellow { background: #ffd600; }
+.red { background: #ff3b30; }
+.blue { background: #0a84ff; }
+.white { background: #ffffff; border: 1px solid #999; }
+.black { background: #000; }
+
+/* -------- INPUTS -------- */
+input, select {
+    width: 100%;
+    padding: 14px; /* ✅ bigger touch area */
+    margin: 6px 0;
+    border-radius: 12px;
+    border: none;
+    background: #1c1c24;
+    color: white;
+    font-size: 16px; /* ✅ prevents iPhone zoom */
+}
+
+/* -------- BUTTON -------- */
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 6px;
+    border-radius: 14px;
+    border: none;
+    background: linear-gradient(135deg, #00c853, #00e676);
+    color: #000;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+/* -------- LINKS (BUTTON STYLE) -------- */
+a {
+    display: block;
+    padding: 14px;
+    margin: 6px 0;
+    border-radius: 14px;
+    background: #1c1c24;
+    color: white;
+    text-align: center;
+    text-decoration: none;
+    font-size: 15px;
+    transition: 0.2s;
+}
+
+a:active {
+    background: #2a2a35;
+}
+
+/* -------- CHAT -------- */
+.chat {
+    height: 180px;
+    overflow-y: auto;
+    background: #121218;
+    padding: 12px;
+    border-radius: 14px;
+    font-size: 14px;
+}
+
+/* -------- SMALL TEXT -------- */
+p {
+    font-size: 13px;
+    opacity: 0.85;
+}
+
+/* -------- DIVIDER -------- */
+hr {
+    border: none;
+    height: 1px;
+    background: #222;
+    margin: 15px 0;
+}
+
+/* -------- 📱 MOBILE OPTIMIZATION -------- */
+@media (max-width: 600px) {
+
+    .container {
+        padding: 12px;
+    }
+
+    h3 {
+        font-size: 20px;
+    }
+
+    h4 {
+        font-size: 16px;
+    }
+
+    .user {
+        font-size: 15px;
+    }
+}

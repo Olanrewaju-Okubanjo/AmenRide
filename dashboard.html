@@ -1,0 +1,159 @@
+<meta name="theme-color" content="#0b0b0f">
+<link rel="manifest" href="/static/manifest.json">
+<link rel="stylesheet" href="/static/style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- ✅ AUTO REFRESH EVERY 10 SECONDS -->
+<meta http-equiv="refresh" content="10">
+
+<div class="container">
+
+<h3>Welcome to AmenRide, {{user.username}}</h3>
+<h4>Today is {{current_day}}</h4>
+
+<h4>Driver</h4>
+
+{% set drivers = users|selectattr("role","equalto","driver")|list %}
+<div class="user">
+    <div class="dot {{driver_state.status}}"></div>
+    Driver: 
+    {% if drivers %}
+        {{ drivers | map(attribute='username') | join(' ** & **') }}
+    {% else %}
+        N/A
+    {% endif %} |
+    Departure for School: {{format_time_12(driver_state.departure_school)}} |
+    Departure for Home: {{format_time_12(driver_state.departure_home)}} |
+    Pickup: {{format_time_12(driver_state.pickup_preferred)}}
+</div>
+
+<p><b>Driver Status Meaning</b></p>
+<p>
+🔴 Not ready <br>
+⚪ Waiting at home <br>
+🟢 Ready for school <br>
+🔵 Waiting in school <br>
+🟡 Ready for home
+</p>
+
+<hr>
+
+<!-- ✅ ANNOUNCEMENTS -->
+<h4>Announcements</h4>
+
+{% set houses = students | map(attribute='house') | unique | list %}
+
+{% for house in houses %}
+    {% set house_students = students 
+        | selectattr("house","equalto",house) 
+        | selectattr("mode","equalto","school") 
+        | list %}
+
+    {% if house_students|length > 0 %}
+        {% set ready_students = house_students 
+            | selectattr("status","equalto","green") 
+            | list %}
+
+        {% if ready_students|length == house_students|length %}
+            <p>
+                🚨 All House {{house}} students for 
+                {{format_time_12(driver_state.departure_school)}} 
+                are ready, pick them up!
+            </p>
+        {% endif %}
+    {% endif %}
+{% endfor %}
+
+<hr>
+
+<h4>Students</h4>
+{% for s in students %}
+<div class="user">
+    <div class="dot {{s.status}}"></div>
+
+    {{s.username}} ({{s.house}})
+
+    {% if s.mode == "school" %}
+        | Joined for School
+    {% elif s.mode == "home" %}
+        | Joined for Home
+    {% endif %}
+
+    | PTLS: {{format_time_12(s.ptls)}}
+
+    {% if s.status == "green" and s.mode == "school" %}
+        | Ready for school at {{s.ready_time.strftime("%I:%M %p")}}
+    {% elif s.status == "yellow" and s.mode == "home" %}
+        | Ready to leave at {{s.ready_time.strftime("%I:%M %p")}}
+    {% endif %}
+</div>
+{% endfor %}
+
+<hr>
+
+{% if user.role == "driver" %}
+
+<h4>Set Departure for School</h4>
+<form method="post" action="/set_departure_school">
+<input type="time" name="time">
+<button>Set</button>
+</form>
+
+<h4>Set Departure for Home</h4>
+<form method="post" action="/set_departure_home">
+<input type="time" name="time">
+<button>Set</button>
+</form>
+
+<h4>Preferred Pickup Time</h4>
+<form method="post" action="/set_pickup_pref">
+<input type="time" name="time">
+<button>Set</button>
+</form>
+
+<h4>Driver Status</h4>
+<a href="/driver_status/red">🔴 Not Ready</a>
+<a href="/driver_status/white">⚪ Waiting at Home</a>
+<a href="/driver_status/green">🟢 Ready for School</a>
+<a href="/driver_status/blue">🔵 Waiting in School</a>
+<a href="/driver_status/yellow">🟡 Ready for Home</a>
+
+{% else %}
+
+<h4>Join Ride</h4>
+
+<a href="/join_school">
+Join for School ({{format_time_12(driver_state.departure_school)}})
+</a>
+
+<a href="/join_home">
+Join for Home ({{format_time_12(driver_state.departure_home)}})
+</a>
+
+<form method="post" action="/set_ptls">
+<input type="time" name="time">
+<button>Set Preferred Leave Time</button>
+</form>
+
+{% if user.mode %}
+<a href="/set_status/green">🟢 Ready (School)</a>
+<a href="/set_status/yellow">🟡 Ready to Leave</a>
+<a href="/set_status/red">🔴 Not Ready</a>
+{% endif %}
+
+{% endif %}
+
+<hr>
+
+<h4>Chat</h4>
+<div class="chat">
+{% for m in messages %}
+<p><b>{{m.user}}</b>: {{m.text}}</p>
+{% endfor %}
+</div>
+
+<form method="post" action="/send">
+<input name="message">
+<button>Send</button>
+</form>
+
+</div>
